@@ -1,0 +1,2386 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>THE MYSTIC PHYSICS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:'Kanit',sans-serif;
+}
+
+:root{
+--cyan:#65eaff;
+--purple:#9b6cff;
+--pink:#ff5fc8;
+--gold:#ffd66b;
+--bg:#050511;
+--panel:rgba(13,12,35,.82);
+}
+
+body{
+min-height:100vh;
+color:white;
+background:
+radial-gradient(circle at 50% -10%,#30205f 0%,transparent 35%),
+radial-gradient(circle at 10% 80%,#101d50 0%,transparent 30%),
+radial-gradient(circle at 90% 60%,#341143 0%,transparent 25%),
+#03030b;
+overflow-x:hidden;
+}
+
+/* STAR FIELD */
+
+.stars,
+.stars2,
+.stars3{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
+background-repeat:repeat;
+}
+
+.stars{
+background-image:
+radial-gradient(#fff 1px,transparent 1px),
+radial-gradient(#a8eaff 1px,transparent 1px);
+background-size:80px 80px,130px 130px;
+animation:moveStars 45s linear infinite;
+opacity:.45;
+}
+
+.stars2{
+background-image:
+radial-gradient(#fff 1px,transparent 1px);
+background-size:170px 170px;
+animation:moveStars 80s linear infinite reverse;
+opacity:.25;
+}
+
+.stars3{
+background-image:
+radial-gradient(#d891ff 1px,transparent 1px);
+background-size:230px 230px;
+animation:moveStars 110s linear infinite;
+opacity:.25;
+}
+
+@keyframes moveStars{
+from{background-position:0 0}
+to{background-position:600px 600px}
+}
+
+/* SHOOTING STAR */
+
+.shooting{
+position:fixed;
+width:120px;
+height:2px;
+background:linear-gradient(90deg,transparent,#fff,#9eeaff,transparent);
+transform:rotate(-35deg);
+animation:shoot 7s linear infinite;
+opacity:0;
+z-index:1;
+}
+
+.shooting:nth-child(1){
+top:20%;
+left:-20%;
+animation-delay:1s;
+}
+
+.shooting:nth-child(2){
+top:55%;
+left:-20%;
+animation-delay:4s;
+}
+
+@keyframes shoot{
+0%{left:-20%;opacity:0}
+5%{opacity:1}
+18%{left:120%;opacity:0}
+100%{left:120%;opacity:0}
+}
+
+/* MAIN */
+
+.app{
+position:relative;
+z-index:5;
+width:min(1100px,94%);
+margin:auto;
+padding:20px 0 70px;
+}
+
+/* HEADER */
+
+.logo-area{
+text-align:center;
+padding:35px 10px 25px;
+}
+
+.symbol{
+width:95px;
+height:95px;
+margin:auto;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:45px;
+background:
+radial-gradient(circle,#25205c,#0c0922);
+border:1px solid rgba(130,220,255,.5);
+box-shadow:
+0 0 20px rgba(101,234,255,.35),
+0 0 70px rgba(155,108,255,.25),
+inset 0 0 30px rgba(255,255,255,.08);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(0)}
+50%{transform:translateY(-8px) rotate(5deg)}
+}
+
+.logo{
+margin-top:18px;
+font-size:clamp(35px,7vw,65px);
+font-weight:700;
+letter-spacing:3px;
+background:linear-gradient(
+90deg,
+#fff,
+var(--cyan),
+#c58cff,
+#fff
+);
+background-size:300%;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradient 5s ease infinite;
+}
+
+@keyframes gradient{
+0%,100%{background-position:0%}
+50%{background-position:100%}
+}
+
+.tagline{
+color:#aaa8c8;
+font-size:15px;
+letter-spacing:2px;
+margin-top:4px;
+}
+
+/* PANELS */
+
+.panel{
+background:
+linear-gradient(
+145deg,
+rgba(25,21,55,.9),
+rgba(6,7,20,.85)
+);
+border:1px solid rgba(142,116,255,.22);
+border-radius:26px;
+padding:28px;
+margin:18px 0;
+box-shadow:
+0 20px 60px rgba(0,0,0,.45),
+inset 0 1px rgba(255,255,255,.05);
+backdrop-filter:blur(16px);
+position:relative;
+overflow:hidden;
+}
+
+.panel:before{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+right:-90px;
+top:-90px;
+border-radius:50%;
+background:rgba(101,234,255,.07);
+filter:blur(5px);
+}
+
+.panel-title{
+font-size:23px;
+margin-bottom:18px;
+color:#e8e5ff;
+}
+
+.panel-title span{
+color:var(--cyan);
+}
+
+/* PROFILE */
+
+.profile{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:15px;
+}
+
+@media(max-width:700px){
+.profile{
+grid-template-columns:1fr;
+}
+}
+
+label{
+display:block;
+color:#aaa8c8;
+margin-bottom:6px;
+font-size:14px;
+}
+
+input{
+width:100%;
+padding:14px 16px;
+border-radius:14px;
+border:1px solid #36325d;
+background:rgba(3,3,15,.8);
+color:white;
+outline:none;
+font-size:16px;
+}
+
+input:focus{
+border-color:var(--cyan);
+box-shadow:0 0 20px rgba(101,234,255,.1);
+}
+
+/* BUTTON */
+
+button{
+border:1px solid rgba(255,255,255,.1);
+border-radius:15px;
+padding:14px 20px;
+color:white;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+background:
+linear-gradient(135deg,#29205b,#17142f);
+box-shadow:
+0 8px 25px rgba(0,0,0,.3),
+inset 0 1px rgba(255,255,255,.08);
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-3px);
+border-color:rgba(101,234,255,.5);
+box-shadow:
+0 10px 30px rgba(101,234,255,.13);
+}
+
+button:active{
+transform:scale(.97);
+}
+
+.primary{
+background:linear-gradient(135deg,#4268ff,#873cff);
+}
+
+.cyan{
+background:linear-gradient(135deg,#087e9c,#4059db);
+}
+
+.gold{
+background:linear-gradient(135deg,#80591a,#b88a32);
+}
+
+.danger{
+background:linear-gradient(135deg,#7c1f54,#52218e);
+}
+
+.back{
+background:#121329;
+}
+
+/* MENU */
+
+.menu{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+}
+
+@media(max-width:800px){
+.menu{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:450px){
+.menu{
+grid-template-columns:1fr;
+}
+}
+
+/* LEVEL */
+
+.level-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+@media(max-width:750px){
+.level-grid{
+grid-template-columns:1fr;
+}
+}
+
+.level-card{
+position:relative;
+padding:25px;
+border-radius:23px;
+background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+border:1px solid rgba(255,255,255,.1);
+overflow:hidden;
+transition:.3s;
+}
+
+.level-card:hover{
+transform:translateY(-7px);
+}
+
+.level-icon{
+font-size:45px;
+margin-bottom:12px;
+}
+
+.level-name{
+font-size:23px;
+font-weight:600;
+}
+
+.level-info{
+color:#aaa8c8;
+font-size:14px;
+line-height:1.8;
+margin:12px 0 18px;
+}
+
+.easy-card{
+box-shadow:inset 0 -2px #00d6a3;
+}
+
+.medium-card{
+box-shadow:inset 0 -2px #ffb43b;
+}
+
+.hard-card{
+box-shadow:inset 0 -2px #f653b6;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+@media(max-width:650px){
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+.stat{
+padding:15px;
+border-radius:17px;
+background:rgba(255,255,255,.035);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+}
+
+.stat-title{
+color:#8583a8;
+font-size:13px;
+}
+
+.stat-value{
+font-size:25px;
+font-weight:600;
+color:var(--cyan);
+}
+
+/* GAME */
+
+.game-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin-bottom:15px;
+}
+
+.level-label{
+padding:8px 14px;
+border-radius:20px;
+background:rgba(155,108,255,.12);
+border:1px solid rgba(155,108,255,.3);
+color:#d6c6ff;
+}
+
+.progress{
+height:8px;
+background:#111126;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0 25px;
+}
+
+.progress-bar{
+height:100%;
+width:0;
+background:linear-gradient(
+90deg,
+#65eaff,
+#8f6aff,
+#ff5fc8
+);
+box-shadow:0 0 15px #65eaff;
+transition:.4s;
+}
+
+/* QUESTION */
+
+.question-card{
+padding:30px;
+border-radius:25px;
+background:
+radial-gradient(circle at 100% 0%,rgba(155,108,255,.13),transparent 30%),
+linear-gradient(145deg,#111331,#080914);
+border:1px solid rgba(101,234,255,.16);
+}
+
+.question-no{
+font-size:14px;
+color:var(--cyan);
+letter-spacing:1px;
+margin-bottom:12px;
+}
+
+.question-text{
+font-size:clamp(21px,3vw,29px);
+font-weight:500;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.formula{
+padding:17px;
+margin-bottom:20px;
+border-radius:16px;
+background:rgba(101,234,255,.045);
+border:1px solid rgba(101,234,255,.15);
+color:#b9f5ff;
+font-size:17px;
+}
+
+.answers{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+@media(max-width:650px){
+.answers{
+grid-template-columns:1fr;
+}
+}
+
+.answer{
+text-align:left;
+background:#11152f;
+min-height:62px;
+}
+
+.answer:hover{
+background:#1b2450;
+}
+
+.answer.correct{
+background:rgba(0,190,140,.2);
+border-color:#38e5b2;
+}
+
+.answer.wrong{
+background:rgba(230,45,100,.2);
+border-color:#ff5c8d;
+}
+
+.answer:disabled{
+cursor:default;
+transform:none;
+}
+
+.explanation{
+margin-top:18px;
+padding:17px;
+border-radius:15px;
+background:rgba(255,255,255,.035);
+line-height:1.8;
+color:#d6d3eb;
+}
+
+.hint{
+color:#ffd66b;
+}
+
+/* RESULT */
+
+.result{
+text-align:center;
+padding:45px 20px;
+}
+
+.result-icon{
+font-size:70px;
+}
+
+.result-score{
+font-size:75px;
+font-weight:700;
+background:linear-gradient(90deg,#65eaff,#b687ff,#ff65cf);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.certificate{
+margin:25px auto;
+max-width:600px;
+padding:30px;
+border-radius:22px;
+background:
+linear-gradient(145deg,rgba(101,234,255,.06),rgba(155,108,255,.08));
+border:1px solid rgba(101,234,255,.3);
+}
+
+/* TABLE */
+
+.table-wrap{
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:600px;
+}
+
+th,td{
+padding:14px;
+border-bottom:1px solid rgba(255,255,255,.08);
+text-align:center;
+}
+
+th{
+color:var(--cyan);
+background:rgba(101,234,255,.04);
+}
+
+.rank{
+font-size:20px;
+}
+
+.badge{
+padding:5px 11px;
+border-radius:20px;
+font-size:12px;
+}
+
+.badge.easy{
+background:#075d4d;
+}
+
+.badge.medium{
+background:#765014;
+}
+
+.badge.hard{
+background:#702252;
+}
+
+/* UTIL */
+
+.hidden{
+display:none!important;
+}
+
+.row{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.row button{
+flex:1;
+min-width:150px;
+}
+
+.small{
+font-size:14px;
+color:#8583a8;
+line-height:1.7;
+}
+
+.center{
+text-align:center;
+}
+
+.divider{
+height:1px;
+background:rgba(255,255,255,.07);
+margin:20px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="shooting"></div>
+<div class="shooting"></div>
+
+<div class="app">
+
+<header class="logo-area">
+
+<div class="symbol">🔮</div>
+
+<div class="logo">
+THE MYSTIC PHYSICS
+</div>
+
+<div class="tagline">
+THE SECRET OF THE UNIVERSE • ภารกิจไขปริศนาฟิสิกส์
+</div>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="panel">
+
+<div class="panel-title">
+👤 <span>นักสำรวจจักรวาล</span>
+</div>
+
+<div class="profile">
+
+<div>
+<label>ชื่อ - สกุล</label>
+<input id="playerName" placeholder="กรอกชื่อ - สกุล">
+</div>
+
+<div>
+<label>ชั้น</label>
+<input id="playerClass" placeholder="ม.5/1">
+</div>
+
+<div>
+<label>เลขที่</label>
+<input id="playerNumber" placeholder="เลขที่">
+</div>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="saveProfile();sound('success')">
+✦ บันทึกข้อมูล
+</button>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-title">
+🌙 <span>ห้องบัญชาการ</span>
+</div>
+
+<div class="menu">
+
+<button class="primary"
+onclick="show('levels');sound('click')">
+🎮 เล่นด่าน
+</button>
+
+<button class="cyan"
+onclick="show('testMenu');sound('click')">
+📜 แบบทดสอบ
+</button>
+
+<button class="gold"
+onclick="showLeaderboard()">
+🏆 ตารางคะแนน
+</button>
+
+<button
+onclick="show('instructions');sound('click')">
+📖 วิธีเล่น
+</button>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-title">
+📊 <span>สถานะภารกิจ</span>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-title">คะแนนสะสม</div>
+<div class="stat-value" id="homeScore">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">เหรียญ</div>
+<div class="stat-value" id="homeCoins">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">ด่านที่ผ่าน</div>
+<div class="stat-value" id="homePassed">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">คะแนนสอบ</div>
+<div class="stat-value" id="homeTestScore">0</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEVEL -->
+
+<section id="levels" class="hidden">
+
+<div class="panel">
+
+<div class="panel-title">
+🗝️ <span>เลือกประตูแห่งความรู้</span>
+</div>
+
+<p class="small">
+แต่ละประตูมีปริศนา 20 ข้อ
+และความยากจะเพิ่มขึ้นตามระดับ
+</p>
+
+<br>
+
+<div class="level-grid">
+
+<div class="level-card easy-card">
+
+<div class="level-icon">🌿</div>
+
+<div class="level-name">
+ระดับง่าย
+</div>
+
+<div class="level-info">
+20 ปริศนา<br>
+10 คะแนน / ข้อ<br>
+เวลา 60 วินาที / ข้อ
+</div>
+
+<button
+class="cyan"
+onclick="startLevel('easy')">
+เปิดประตู
+</button>
+
+</div>
+
+
+<div class="level-card medium-card">
+
+<div class="level-icon">🌙</div>
+
+<div class="level-name">
+ระดับปานกลาง
+</div>
+
+<div class="level-info">
+20 ปริศนา<br>
+20 คะแนน / ข้อ<br>
+เวลา 45 วินาที / ข้อ
+</div>
+
+<button
+class="gold"
+onclick="startLevel('medium')">
+เปิดประตู
+</button>
+
+</div>
+
+
+<div class="level-card hard-card">
+
+<div class="level-icon">☠️</div>
+
+<div class="level-name">
+ระดับยาก
+</div>
+
+<div class="level-info">
+20 ปริศนา<br>
+30 คะแนน / ข้อ<br>
+เวลา 35 วินาที / ข้อ
+</div>
+
+<button
+class="danger"
+onclick="startLevel('hard')">
+เปิดประตู
+</button>
+
+</div>
+
+</div>
+
+<br>
+
+<button class="back" onclick="home()">
+← กลับห้องบัญชาการ
+</button>
+
+</div>
+
+</section>
+
+
+<!-- GAME -->
+
+<section id="game" class="hidden">
+
+<div class="panel">
+
+<div class="game-top">
+
+<div class="level-label" id="levelLabel">
+🌙 MISSION
+</div>
+
+<div>
+⏳ <span id="timer">--</span>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-title">ข้อ</div>
+<div class="stat-value" id="stage">1/20</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">คะแนน</div>
+<div class="stat-value" id="gameScore">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">เหรียญ</div>
+<div class="stat-value" id="gameCoins">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">ระดับ</div>
+<div class="stat-value" id="gameLevel">-</div>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div id="questionBox"></div>
+
+<br>
+
+<div class="row">
+
+<button onclick="hint()">
+💡 เปิดคำใบ้
+</button>
+
+<button class="back" onclick="home()">
+🏠 ออกจากภารกิจ
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEST MENU -->
+
+<section id="testMenu" class="hidden">
+
+<div class="panel">
+
+<div class="panel-title">
+📜 <span>ห้องสอบลับ</span>
+</div>
+
+<p class="small">
+แบบทดสอบแต่ละระดับมี 20 ข้อ
+คะแนนเต็ม 200 คะแนน และไม่มีเวลาจำกัด
+</p>
+
+<br>
+
+<div class="level-grid">
+
+<div class="level-card easy-card">
+
+<div class="level-icon">📗</div>
+
+<div class="level-name">
+แบบทดสอบง่าย
+</div>
+
+<div class="level-info">
+20 ข้อ<br>
+10 คะแนน / ข้อ
+</div>
+
+<button class="cyan"
+onclick="startTest('easy')">
+เริ่มสอบ
+</button>
+
+</div>
+
+
+<div class="level-card medium-card">
+
+<div class="level-icon">📘</div>
+
+<div class="level-name">
+แบบทดสอบปานกลาง
+</div>
+
+<div class="level-info">
+20 ข้อ<br>
+10 คะแนน / ข้อ
+</div>
+
+<button class="gold"
+onclick="startTest('medium')">
+เริ่มสอบ
+</button>
+
+</div>
+
+
+<div class="level-card hard-card">
+
+<div class="level-icon">📕</div>
+
+<div class="level-name">
+แบบทดสอบยาก
+</div>
+
+<div class="level-info">
+20 ข้อ<br>
+10 คะแนน / ข้อ
+</div>
+
+<button class="danger"
+onclick="startTest('hard')">
+เริ่มสอบ
+</button>
+
+</div>
+
+</div>
+
+<br>
+
+<button class="back" onclick="home()">
+← กลับ
+</button>
+
+</div>
+
+</section>
+
+
+<!-- LEADERBOARD -->
+
+<section id="leaderboard" class="hidden">
+
+<div class="panel">
+
+<div class="panel-title">
+🏆 <span>หอเกียรติยศ</span>
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>อันดับ</th>
+<th>ชื่อ</th>
+<th>ระดับ</th>
+<th>ประเภท</th>
+<th>คะแนน</th>
+</tr>
+
+</thead>
+
+<tbody id="board"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="back" onclick="home()">
+← กลับ
+</button>
+
+</div>
+
+</section>
+
+
+<!-- INSTRUCTIONS -->
+
+<section id="instructions" class="hidden">
+
+<div class="panel">
+
+<div class="panel-title">
+📖 <span>บันทึกจากนักสำรวจรุ่นก่อน</span>
+</div>
+
+<div class="question-card">
+
+<h3>🎮 วิธีเล่น</h3>
+
+<p class="small">
+เลือกประตูระดับง่าย ปานกลาง หรือยาก
+จากนั้นตอบปริศนาฟิสิกส์ให้ครบ 20 ข้อ
+</p>
+
+<br>
+
+<h3>⭐ ระบบคะแนน</h3>
+
+<p class="small">
+ระดับง่าย = 10 คะแนน / ข้อ<br>
+ระดับปานกลาง = 20 คะแนน / ข้อ<br>
+ระดับยาก = 30 คะแนน / ข้อ
+</p>
+
+<br>
+
+<h3>🔒 ระบบป้องกันคะแนนซ้ำ</h3>
+
+<p class="small">
+เมื่อผ่านด่านแล้ว การกลับมาเล่นด่านเดิมอีกครั้ง
+จะไม่เพิ่มคะแนนสะสม แต่ยังสามารถเล่นเพื่อฝึกฝนได้
+</p>
+
+<br>
+
+<h3>💡 คำใบ้</h3>
+
+<p class="small">
+สามารถเปิดคำใบ้เพื่อดูสูตรหรือแนวคิด
+แต่คะแนนของข้อนั้นจะลดลง
+</p>
+
+<br>
+
+<h3>🔊 เสียง</h3>
+
+<p class="small">
+เกมมีเสียงตอบถูก ตอบผิด กดปุ่ม สำเร็จ และหมดเวลา
+หากไม่ได้ยินเสียง ให้ลองกดปุ่มในเกมก่อนหนึ่งครั้ง
+</p>
+
+</div>
+
+<br>
+
+<button class="back" onclick="home()">
+← กลับ
+</button>
+
+</div>
+
+</section>
+
+
+<!-- RESULT -->
+
+<section id="result" class="hidden">
+
+<div class="panel result">
+
+<div class="result-icon" id="resultIcon">
+🔮
+</div>
+
+<h2 id="resultTitle">
+ภารกิจสำเร็จ
+</h2>
+
+<div class="result-score" id="resultScore">
+0
+</div>
+
+<p id="resultText"></p>
+
+<div class="certificate">
+
+<h2>✦ MYSTIC PHYSICS ✦</h2>
+
+<p>
+ขอมอบประกาศเกียรติคุณให้แก่
+</p>
+
+<h2 id="certificateName">
+นักสำรวจ
+</h2>
+
+<p id="certificateDetail"></p>
+
+<br>
+
+<p class="small">
+THE SECRET OF THE UNIVERSE
+</p>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<button class="primary" onclick="home()">
+🏠 กลับเมนู
+</button>
+
+<button class="gold" onclick="showLeaderboard()">
+🏆 หอเกียรติยศ
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   QUESTION DATABASE
+   EASY 20 / MEDIUM 20 / HARD 20
+========================================================= */
+
+const questions={
+
+easy:[
+
+["วัตถุเคลื่อนที่ด้วยความเร็ว 5 m/s เป็นเวลา 4 s ระยะทางเท่าใด?","s = vt",["10 m","15 m","20 m","25 m"],2,"s = 5×4 = 20 m"],
+
+["หน่วยของแรงในระบบ SI คืออะไร?","หน่วยแรง",["จูล","วัตต์","นิวตัน","พาสคาล"],2,"แรงมีหน่วยเป็นนิวตัน (N)"],
+
+["วัตถุมวล 2 kg มีความเร่ง 3 m/s² แรงลัพธ์เท่าใด?","F = ma",["5 N","6 N","8 N","10 N"],1,"F = 2×3 = 6 N"],
+
+["วัตถุที่หยุดนิ่งมีความเร็วเท่าใด?","v = 0",["0 m/s","1 m/s","5 m/s","10 m/s"],0,"วัตถุหยุดนิ่งมี v = 0"],
+
+["พลังงานจลน์ขึ้นอยู่กับปริมาณใด?","Ek = ½mv²",["มวลและความเร็ว","เวลา","อุณหภูมิ","ปริมาตร"],0,"พลังงานจลน์ขึ้นกับมวลและความเร็ว"],
+
+["วัตถุเคลื่อนที่ด้วยความเร็ว 10 m/s เป็นเวลา 3 s ระยะทางเท่าใด?","s = vt",["13 m","20 m","30 m","40 m"],2,"s = 10×3 = 30 m"],
+
+["หน่วยของพลังงานคืออะไร?","หน่วยพลังงาน",["นิวตัน","จูล","วัตต์","เมตร"],1,"พลังงานมีหน่วยเป็นจูล (J)"],
+
+["ถ้าแรงลัพธ์เป็นศูนย์ วัตถุจะเป็นอย่างไร?","Fnet = 0",["หยุดนิ่งเสมอ","เร่งเสมอ","อยู่นิ่งหรือความเร็วคงที่","เร็วขึ้น"],2,"แรงลัพธ์ศูนย์ทำให้ความเร่งเป็นศูนย์"],
+
+["มวล 5 kg มีน้ำหนักเท่าใด เมื่อ g=10 m/s²?","W = mg",["5 N","10 N","50 N","100 N"],2,"W = 5×10 = 50 N"],
+
+["หน่วยของกำลังคืออะไร?","P = W/t",["วัตต์","จูล","นิวตัน","กิโลกรัม"],0,"กำลังมีหน่วยเป็นวัตต์ (W)"],
+
+["แรง 10 N ผลักวัตถุไป 2 m งานเท่าใด?","W = Fs",["5 J","10 J","20 J","30 J"],2,"W = 10×2 = 20 J"],
+
+["ความเร่งคืออัตราการเปลี่ยนแปลงของอะไร?","a = Δv/Δt",["มวล","ความเร็ว","ระยะทาง","พลังงาน"],1,"ความเร่งคือการเปลี่ยนแปลงความเร็วต่อเวลา"],
+
+["วัตถุมวล 3 kg มีความเร่ง 2 m/s² ต้องใช้แรงเท่าใด?","F = ma",["5 N","6 N","8 N","9 N"],1,"F = 3×2 = 6 N"],
+
+["72 km/h เท่ากับกี่ m/s?","v = km/h ÷ 3.6",["10","15","20","25"],2,"72÷3.6 = 20 m/s"],
+
+["วัตถุเคลื่อนที่ 8 m/s เป็นเวลา 5 s ระยะทางเท่าใด?","s = vt",["13 m","30 m","40 m","45 m"],2,"s = 8×5 = 40 m"],
+
+["พลังงานศักย์โน้มถ่วงขึ้นอยู่กับอะไร?","Ep = mgh",["มวลและความสูง","เวลา","ความเร็วเท่านั้น","อุณหภูมิ"],0,"Ep ขึ้นกับ m, g และ h"],
+
+["ออกแรงแต่ไม่มีการกระจัด งานมีค่าเท่าใด?","W = Fs",["0 J","1 J","10 J","100 J"],0,"ไม่มีการกระจัด งานเป็นศูนย์"],
+
+["แรงเสียดทานมีทิศทางอย่างไร?","แรงเสียดทานต้านการเคลื่อนที่",["ทิศเดียวกับการเคลื่อนที่","ตรงข้ามการเคลื่อนที่","ตั้งฉากเสมอ","ไม่มีทิศ"],1,"แรงเสียดทานต้านการเคลื่อนที่"],
+
+["วัตถุมวล 10 kg มีน้ำหนักประมาณเท่าใดบนโลก?","W = mg",["10 N","50 N","100 N","200 N"],2,"10×10 = 100 N"],
+
+["เครื่องจักรทำงาน 100 J ใน 5 s มีกำลังเท่าใด?","P = W/t",["10 W","20 W","50 W","100 W"],1,"100÷5 = 20 W"]
+
+],
+
+medium:[
+
+["รถเริ่มจากหยุดนิ่งด้วยความเร่ง 2 m/s² เป็นเวลา 5 s ความเร็วปลายเท่าใด?","v = u + at",["5","8","10","15"],2,"v=0+(2×5)=10 m/s"],
+
+["วัตถุมวล 5 kg ถูกแรง 20 N ความเร่งเท่าใด?","a = F/m",["2","4","5","10"],1,"a=20÷5=4 m/s²"],
+
+["วัตถุมวล 2 kg เคลื่อนที่ 6 m/s มีพลังงานจลน์เท่าใด?","Ek = ½mv²",["12","24","36","72"],2,"Ek=½×2×36=36 J"],
+
+["แรง 50 N ทำให้วัตถุเคลื่อนที่ 4 m งานเท่าใด?","W = Fs",["100","150","200","250"],2,"W=50×4=200 J"],
+
+["เครื่องจักรทำงาน 600 J ใน 10 s มีกำลังเท่าใด?","P=W/t",["30","40","60","100"],2,"P=600÷10=60 W"],
+
+["วัตถุเริ่มจากหยุดนิ่ง เร่ง 4 m/s² เป็นเวลา 3 s ความเร็วเท่าใด?","v=u+at",["7","12","15","20"],1,"v=4×3=12 m/s"],
+
+["ความเร็วต้น 5 m/s เร่ง 2 m/s² เป็นเวลา 4 s ความเร็วปลายเท่าใด?","v=u+at",["9","11","13","15"],2,"v=5+8=13 m/s"],
+
+["วัตถุมวล 8 kg ถูกแรง 40 N ความเร่งเท่าใด?","a=F/m",["2","5","8","10"],1,"a=40÷8=5 m/s²"],
+
+["วัตถุมวล 4 kg เคลื่อนที่ 5 m/s มีพลังงานจลน์เท่าใด?","Ek=½mv²",["20","40","50","100"],2,"Ek=½×4×25=50 J"],
+
+["วัตถุมวล 2 kg สูง 10 m มีพลังงานศักย์เท่าใด?","Ep=mgh",["20","100","200","400"],2,"Ep=2×10×10=200 J"],
+
+["แรง 30 N ทำงาน 150 J วัตถุเคลื่อนที่กี่เมตร?","s=W/F",["3","5","10","15"],1,"s=150÷30=5 m"],
+
+["กำลัง 200 W ทำงาน 5 s จะทำงานกี่จูล?","W=Pt",["40","100","500","1000"],3,"W=200×5=1000 J"],
+
+["รถความเร็ว 20 m/s ลดเหลือ 10 m/s ใน 5 s ความเร่งเท่าใด?","a=(v-u)/t",["-2","-1","1","2"],0,"a=(10-20)/5=-2 m/s²"],
+
+["วัตถุเริ่มจากหยุดนิ่ง เร่ง 3 m/s² เป็นเวลา 4 s ระยะทางเท่าใด?","s=ut+½at²",["12","18","24","36"],2,"s=½×3×16=24 m"],
+
+["วัตถุมีโมเมนตัม 40 kg·m/s มวล 8 kg ความเร็วเท่าใด?","p=mv",["2","5","8","10"],1,"v=40÷8=5 m/s"],
+
+["วัตถุมวล 10 kg เคลื่อนที่ 3 m/s มีโมเมนตัมเท่าใด?","p=mv",["13","20","30","40"],2,"p=10×3=30 kg·m/s"],
+
+["แรง 100 N ทำมุม 60° กับการเคลื่อนที่ 5 m งานเท่าใด?","W=Fs cosθ",["100","250","500","1000"],1,"W=100×5×0.5=250 J"],
+
+["แรงลัพธ์ 50 N กระทำต่อมวล 10 kg ความเร่งเท่าใด?","a=F/m",["2","5","10","20"],1,"a=50÷10=5 m/s²"],
+
+["วัตถุมวล 3 kg ถูกยกสูง 5 m พลังงานศักย์เพิ่มเท่าใด?","Ep=mgh",["50","100","150","200"],2,"Ep=3×10×5=150 J"],
+
+["พลังงานจลน์ 100 J มวล 2 kg ความเร็วเท่าใด?","Ek=½mv²",["5","10","15","20"],1,"100=½×2×v² ดังนั้น v=10 m/s"]
+
+],
+
+hard:[
+
+["วัตถุมวล 4 kg ถูกแรงลัพธ์ 12 N เป็นเวลา 6 s จากหยุดนิ่ง ความเร็วปลายเท่าใด?","a=F/m และ v=u+at",["12","18","20","24"],1,"a=12÷4=3 และ v=3×6=18 m/s"],
+
+["วัตถุมวล 2 kg ตกจากความสูง 20 m g=10 m/s² ความเร็วถึงพื้นเท่าใด?","v²=u²+2gh",["10","15","20","25"],2,"v²=2×10×20=400 ดังนั้น v=20 m/s"],
+
+["วัตถุมวล 5 kg มีโมเมนตัม 30 kg·m/s ความเร็วเท่าใด?","p=mv",["5","6","10","15"],1,"v=30÷5=6 m/s"],
+
+["แรง 100 N ทำมุม 60° กับการเคลื่อนที่ 5 m งานเท่าใด?","W=Fs cosθ",["100","250","500","1000"],1,"W=100×5×0.5=250 J"],
+
+["วัตถุมวล 10 kg ถูกแรงดึง 50 N และแรงเสียดทาน 20 N ความเร่งเท่าใด?","Fnet=F-f และ a=Fnet/m",["2","3","5","7"],1,"Fnet=30 N และ a=30÷10=3 m/s²"],
+
+["วัตถุมวล 2 kg เคลื่อนที่ 10 m/s มีพลังงานจลน์เท่าใด?","Ek=½mv²",["50","100","150","200"],1,"Ek=½×2×100=100 J"],
+
+["วัตถุมวล 5 kg อยู่สูง 12 m มีพลังงานศักย์เท่าใด?","Ep=mgh",["300","500","600","1000"],2,"Ep=5×10×12=600 J"],
+
+["รถเคลื่อนที่ 30 m/s และหยุดใน 6 s ความเร่งเฉลี่ยเท่าใด?","a=(v-u)/t",["-5","-3","3","5"],0,"a=(0-30)÷6=-5 m/s²"],
+
+["วัตถุเริ่มจากหยุดนิ่ง เร่ง 5 m/s² เป็นเวลา 4 s ระยะทางเท่าใด?","s=ut+½at²",["20","30","40","50"],2,"s=½×5×16=40 m"],
+
+["วัตถุมีความเร็วต้น 10 m/s เร่ง 2 m/s² เป็นเวลา 5 s ระยะทางเท่าใด?","s=ut+½at²",["50","60","75","100"],2,"s=10×5+½×2×25=75 m"],
+
+["วัตถุมวล 2 kg ถูกแรง 20 N เป็นเวลา 3 s จากหยุดนิ่ง โมเมนตัมสุดท้ายเท่าใด?","Δp=FΔt",["20","40","60","80"],2,"Δp=20×3=60 kg·m/s"],
+
+["เครื่องยนต์กำลัง 2000 W ทำงาน 30 s ให้พลังงานเท่าใด?","W=Pt",["6000","30000","60000","90000"],2,"W=2000×30=60000 J"],
+
+["วัตถุมวล 4 kg เคลื่อนที่ 5 m/s มีโมเมนตัมเท่าใด?","p=mv",["9","20","25","40"],1,"p=4×5=20 kg·m/s"],
+
+["วัตถุมวล 2 kg ถูกแรง 10 N กระทำเป็นระยะ 8 m งานเท่าใด?","W=Fs",["20","40","80","160"],2,"W=10×8=80 J"],
+
+["วัตถุมีพลังงานจลน์ 200 J มวล 4 kg ความเร็วเท่าใด?","Ek=½mv²",["5","10","15","20"],1,"200=½×4×v² ดังนั้น v=10 m/s"],
+
+["วัตถุมวล 10 kg ถูกแรง 100 N และแรงเสียดทาน 40 N ความเร่งเท่าใด?","a=(F-f)/m",["4","5","6","10"],2,"Fnet=60 N และ a=60÷10=6 m/s²"],
+
+["ลูกบอลถูกโยนขึ้นด้วยความเร็วต้น 20 m/s g=10 m/s² จะขึ้นสูงสุดเท่าใด?","v²=u²-2gh",["10","20","30","40"],1,"0=20²-2×10×h ดังนั้น h=20 m"],
+
+["วัตถุมีพลังงานศักย์ 500 J สูง 10 m ถ้า g=10 มวลเท่าใด?","Ep=mgh",["2","5","10","50"],1,"500=m×10×10 ดังนั้น m=5 kg"],
+
+["วัตถุมวล 3 kg เคลื่อนที่ 4 m/s มีพลังงานจลน์เท่าใด?","Ek=½mv²",["12","18","24","48"],2,"Ek=½×3×16=24 J"],
+
+["แรงลัพธ์ 30 N ทำให้วัตถุมีความเร่ง 5 m/s² มวลเท่าใด?","m=F/a",["3","5","6","10"],2,"m=30÷5=6 kg"]
+
+]
+
+};
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+let profile=JSON.parse(
+localStorage.getItem("mysticProfile")||"{}"
+);
+
+let data=JSON.parse(
+localStorage.getItem("mysticData")||
+'{"score":0,"coins":0,"passed":[],"testScore":0,"board":[]}'
+);
+
+let game={
+level:"",
+qs:[],
+index:0,
+score:0,
+coins:0,
+time:0,
+timer:null,
+test:false,
+answered:false,
+hintUsed:false
+};
+
+
+/* =========================================================
+   AUDIO
+========================================================= */
+
+let audio=null;
+
+function audioStart(){
+
+if(!audio){
+audio=new(window.AudioContext||window.webkitAudioContext)();
+}
+
+if(audio.state==="suspended"){
+audio.resume();
+}
+
+}
+
+function sound(type){
+
+try{
+
+audioStart();
+
+let o=audio.createOscillator();
+let g=audio.createGain();
+
+o.connect(g);
+g.connect(audio.destination);
+
+let f=500;
+let d=.12;
+
+if(type==="click"){
+f=420;
+d=.07;
+}
+
+if(type==="correct"){
+f=880;
+d=.2;
+}
+
+if(type==="wrong"){
+f=180;
+d=.25;
+}
+
+if(type==="success"){
+f=980;
+d=.45;
+}
+
+if(type==="timeout"){
+f=120;
+d=.5;
+}
+
+o.type="sine";
+o.frequency.value=f;
+
+g.gain.setValueAtTime(.001,audio.currentTime);
+
+g.gain.exponentialRampToValueAtTime(
+.12,
+audio.currentTime+.02
+);
+
+g.gain.exponentialRampToValueAtTime(
+.001,
+audio.currentTime+d
+);
+
+o.start();
+o.stop(audio.currentTime+d);
+
+}catch(e){}
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+window.onload=()=>{
+
+document.getElementById("playerName").value=
+profile.name||"";
+
+document.getElementById("playerClass").value=
+profile.class||"";
+
+document.getElementById("playerNumber").value=
+profile.number||"";
+
+updateHome();
+
+};
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+const sections=[
+"home",
+"levels",
+"game",
+"testMenu",
+"leaderboard",
+"instructions",
+"result"
+];
+
+function show(id){
+
+sections.forEach(x=>{
+document.getElementById(x)
+.classList.add("hidden");
+});
+
+document.getElementById(id)
+.classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+function home(){
+
+stopTimer();
+updateHome();
+show("home");
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+function saveProfile(){
+
+profile={
+name:
+document.getElementById("playerName").value.trim()
+||"นักเรียน",
+
+class:
+document.getElementById("playerClass").value.trim()
+||"-",
+
+number:
+document.getElementById("playerNumber").value.trim()
+||"-"
+};
+
+localStorage.setItem(
+"mysticProfile",
+JSON.stringify(profile)
+);
+
+}
+
+
+/* =========================================================
+   HOME UPDATE
+========================================================= */
+
+function updateHome(){
+
+document.getElementById("homeScore")
+.textContent=data.score;
+
+document.getElementById("homeCoins")
+.textContent=data.coins;
+
+document.getElementById("homePassed")
+.textContent=data.passed.length;
+
+document.getElementById("homeTestScore")
+.textContent=data.testScore;
+
+}
+
+
+/* =========================================================
+   SHUFFLE
+========================================================= */
+
+function shuffle(a){
+
+let arr=[...a];
+
+for(let i=arr.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1));
+
+[arr[i],arr[j]]=[arr[j],arr[i]];
+
+}
+
+return arr;
+
+}
+
+
+/* =========================================================
+   START LEVEL
+========================================================= */
+
+function startLevel(level){
+
+saveProfile();
+
+game={
+level:level,
+qs:shuffle(questions[level]),
+index:0,
+score:0,
+coins:0,
+time:
+level==="easy"?60:
+level==="medium"?45:35,
+timer:null,
+test:false,
+answered:false,
+hintUsed:false
+};
+
+document.getElementById("levelLabel").textContent=
+level==="easy"
+?"🌿 MISSION • EASY":
+level==="medium"
+?"🌙 MISSION • MEDIUM":
+"☠️ MISSION • HARD";
+
+document.getElementById("gameLevel").textContent=
+level==="easy"
+?"ง่าย":
+level==="medium"
+?"กลาง":
+"ยาก";
+
+show("game");
+
+renderQuestion();
+
+startTimer();
+
+sound("click");
+
+}
+
+
+/* =========================================================
+   RENDER QUESTION
+========================================================= */
+
+function renderQuestion(){
+
+let q=game.qs[game.index];
+
+document.getElementById("stage")
+.textContent=
+`${game.index+1}/20`;
+
+document.getElementById("gameScore")
+.textContent=game.score;
+
+document.getElementById("gameCoins")
+.textContent=game.coins;
+
+document.getElementById("progress")
+.style.width=
+`${(game.index/20)*100}%`;
+
+let html=`
+
+<div class="question-card">
+
+<div class="question-no">
+✦ MYSTIC CHALLENGE ${game.index+1}
+</div>
+
+<div class="question-text">
+${q[0]}
+</div>
+
+<div class="formula">
+📐 <b>สูตร / แนวคิด</b><br>
+${q[1]}
+</div>
+
+<div class="answers">
+`;
+
+q[2].forEach((a,i)=>{
+
+html+=`
+
+<button
+class="answer"
+onclick="answer(${i})">
+
+${String.fromCharCode(65+i)}. ${a}
+
+</button>
+
+`;
+
+});
+
+html+=`
+
+</div>
+
+<div id="explain"></div>
+
+</div>
+`;
+
+document.getElementById("questionBox")
+.innerHTML=html;
+
+game.answered=false;
+game.hintUsed=false;
+
+}
+
+
+/* =========================================================
+   ANSWER
+========================================================= */
+
+function answer(i){
+
+if(game.answered)return;
+
+game.answered=true;
+
+let q=game.qs[game.index];
+
+let btns=document.querySelectorAll(".answer");
+
+btns.forEach(b=>b.disabled=true);
+
+btns[q[3]].classList.add("correct");
+
+if(i===q[3]){
+
+sound("correct");
+
+let points=
+game.level==="easy"?10:
+game.level==="medium"?20:30;
+
+if(game.hintUsed){
+points=Math.max(5,points-5);
+}
+
+game.score+=points;
+game.coins+=5;
+
+document.getElementById("explain")
+.innerHTML=`
+
+<div class="explanation">
+
+✨ <b>ถูกต้อง!</b>
+
+<br>
+ได้รับ +${points} คะแนน
+
+<br><br>
+
+${q[4]}
+
+</div>
+
+`;
+
+}else{
+
+sound("wrong");
+
+btns[i].classList.add("wrong");
+
+document.getElementById("explain")
+.innerHTML=`
+
+<div class="explanation">
+
+🌑 <b>ยังไม่ถูกต้อง</b>
+
+<br>
+
+เฉลย:
+<b>${q[2][q[3]]}</b>
+
+<br><br>
+
+${q[4]}
+
+</div>
+
+`;
+
+}
+
+setTimeout(next,1800);
+
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+function next(){
+
+game.index++;
+
+if(game.index>=20){
+
+finishLevel();
+
+}else{
+
+renderQuestion();
+
+}
+
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+function hint(){
+
+if(game.answered)return;
+
+game.hintUsed=true;
+
+let q=game.qs[game.index];
+
+document.getElementById("explain")
+.innerHTML=`
+
+<div class="explanation hint">
+
+🔮 <b>คำใบ้จากหอดูดาว</b>
+
+<br>
+
+ลองใช้สูตร:
+
+<b>${q[1]}</b>
+
+<br>
+
+⚠️ หากตอบถูก คะแนนจะลดลง 5 คะแนน
+
+</div>
+
+`;
+
+sound("click");
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function startTimer(){
+
+stopTimer();
+
+document.getElementById("timer")
+.textContent=game.time+" s";
+
+game.timer=setInterval(()=>{
+
+game.time--;
+
+document.getElementById("timer")
+.textContent=game.time+" s";
+
+if(game.time<=0){
+
+stopTimer();
+
+sound("timeout");
+
+document.getElementById("questionBox")
+.innerHTML=`
+
+<div class="question-card center">
+
+<div class="result-icon">
+⌛
+</div>
+
+<h2>เวลาหมดแล้ว</h2>
+
+<p class="small">
+ภารกิจสิ้นสุดลง ณ จุดนี้
+</p>
+
+<br>
+
+<button class="primary"
+onclick="finishLevel()">
+ดูผลภารกิจ
+</button>
+
+</div>
+
+`;
+
+}
+
+},1000);
+
+}
+
+
+function stopTimer(){
+
+if(game.timer){
+
+clearInterval(game.timer);
+game.timer=null;
+
+}
+
+}
+
+
+/* =========================================================
+   FINISH LEVEL
+========================================================= */
+
+function finishLevel(){
+
+stopTimer();
+
+let passed=data.passed.includes(game.level);
+
+let name=
+game.level==="easy"?"ง่าย":
+game.level==="medium"?"ปานกลาง":"ยาก";
+
+if(!passed){
+
+data.score+=game.score;
+data.coins+=game.coins;
+data.passed.push(game.level);
+
+addBoard(
+game.score,
+name,
+"ด่าน"
+);
+
+document.getElementById("resultIcon")
+.textContent="🌟";
+
+document.getElementById("resultTitle")
+.textContent=
+"ภารกิจสำเร็จ!";
+
+document.getElementById("resultScore")
+.textContent=
+game.score;
+
+document.getElementById("resultText")
+.textContent=
+`คุณผ่านประตูระดับ${name} และได้รับคะแนนสะสมแล้ว`;
+
+sound("success");
+
+}else{
+
+document.getElementById("resultIcon")
+.textContent="🔁";
+
+document.getElementById("resultTitle")
+.textContent=
+"กลับมาอีกครั้ง";
+
+document.getElementById("resultScore")
+.textContent=
+game.score;
+
+document.getElementById("resultText")
+.textContent=
+"ด่านนี้เคยผ่านแล้ว คะแนนสะสมจึงไม่เพิ่มซ้ำ";
+
+}
+
+document.getElementById("certificateName")
+.textContent=
+profile.name||"นักสำรวจ";
+
+document.getElementById("certificateDetail")
+.textContent=
+`ภารกิจระดับ${name} • คะแนน ${game.score}`;
+
+save();
+
+show("result");
+
+}
+
+
+/* =========================================================
+   TEST
+========================================================= */
+
+function startTest(level){
+
+saveProfile();
+
+game={
+level:level,
+qs:shuffle(questions[level]),
+index:0,
+score:0,
+coins:0,
+time:0,
+timer:null,
+test:true,
+answered:false,
+hintUsed:false
+};
+
+document.getElementById("levelLabel").textContent=
+"📜 SECRET EXAM";
+
+document.getElementById("gameLevel").textContent=
+level==="easy"?"ง่าย":
+level==="medium"?"กลาง":"ยาก";
+
+show("game");
+
+renderTest();
+
+sound("click");
+
+}
+
+
+function renderTest(){
+
+let q=game.qs[game.index];
+
+document.getElementById("stage")
+.textContent=
+`${game.index+1}/20`;
+
+document.getElementById("gameScore")
+.textContent=game.score;
+
+document.getElementById("gameCoins")
+.textContent="—";
+
+document.getElementById("timer")
+.textContent="∞";
+
+document.getElementById("progress")
+.style.width=
+`${(game.index/20)*100}%`;
+
+let html=`
+
+<div class="question-card">
+
+<div class="question-no">
+📜 SECRET EXAM • ${game.index+1}/20
+</div>
+
+<div class="question-text">
+${q[0]}
+</div>
+
+<div class="formula">
+📐 <b>สูตร / แนวคิด</b><br>
+${q[1]}
+</div>
+
+<div class="answers">
+`;
+
+q[2].forEach((a,i)=>{
+
+html+=`
+
+<button
+class="answer"
+onclick="answerTest(${i})">
+
+${String.fromCharCode(65+i)}. ${a}
+
+</button>
+
+`;
+
+});
+
+html+=`
+
+</div>
+
+<div id="explain"></div>
+
+</div>
+`;
+
+document.getElementById("questionBox")
+.innerHTML=html;
+
+game.answered=false;
+
+}
+
+
+function answerTest(i){
+
+if(game.answered)return;
+
+game.answered=true;
+
+let q=game.qs[game.index];
+
+let btns=document.querySelectorAll(".answer");
+
+btns.forEach(b=>b.disabled=true);
+
+btns[q[3]].classList.add("correct");
+
+if(i===q[3]){
+
+sound("correct");
+
+game.score+=10;
+
+document.getElementById("explain")
+.innerHTML=`
+
+<div class="explanation">
+
+✨ <b>ถูกต้อง!</b>
+
+<br>
+
++10 คะแนน
+
+<br><br>
+
+${q[4]}
+
+</div>
+
+`;
+
+}else{
+
+sound("wrong");
+
+btns[i].classList.add("wrong");
+
+document.getElementById("explain")
+.innerHTML=`
+
+<div class="explanation">
+
+🌑 <b>ผิด</b>
+
+<br>
+
+เฉลย:
+<b>${q[2][q[3]]}</b>
+
+<br><br>
+
+${q[4]}
+
+</div>
+
+`;
+
+}
+
+setTimeout(()=>{
+
+game.index++;
+
+if(game.index>=20){
+
+finishTest();
+
+}else{
+
+renderTest();
+
+}
+
+},1800);
+
+}
+
+
+/* =========================================================
+   FINISH TEST
+========================================================= */
+
+function finishTest(){
+
+data.testScore+=game.score;
+
+let name=
+game.level==="easy"?"ง่าย":
+game.level==="medium"?"ปานกลาง":"ยาก";
+
+addBoard(
+game.score,
+name,
+"แบบทดสอบ"
+);
+
+document.getElementById("resultIcon")
+.textContent="📜";
+
+document.getElementById("resultTitle")
+.textContent=
+"ส่งข้อสอบสำเร็จ!";
+
+document.getElementById("resultScore")
+.textContent=
+game.score;
+
+document.getElementById("resultText")
+.textContent=
+`คะแนน ${game.score} / 200`;
+
+document.getElementById("certificateName")
+.textContent=
+profile.name||"นักสำรวจ";
+
+document.getElementById("certificateDetail")
+.textContent=
+`แบบทดสอบระดับ${name} • ${game.score}/200 คะแนน`;
+
+save();
+
+sound("success");
+
+show("result");
+
+}
+
+
+/* =========================================================
+   LEADERBOARD
+========================================================= */
+
+function addBoard(score,level,type){
+
+data.board.push({
+name:profile.name||"นักเรียน",
+level:level,
+type:type,
+score:score
+});
+
+data.board.sort(
+(a,b)=>b.score-a.score
+);
+
+data.board=data.board.slice(0,30);
+
+}
+
+
+function showLeaderboard(){
+
+let body=document.getElementById("board");
+
+body.innerHTML="";
+
+if(!data.board.length){
+
+body.innerHTML=`
+
+<tr>
+<td colspan="5">
+ยังไม่มีผู้บันทึกคะแนน
+</td>
+</tr>
+
+`;
+
+}else{
+
+data.board.forEach((x,i)=>{
+
+let cls=
+x.level==="ง่าย"?"easy":
+x.level==="ปานกลาง"?"medium":"hard";
+
+body.innerHTML+=`
+
+<tr>
+
+<td class="rank">
+${i===0?"👑":i===1?"🥈":i===2?"🥉":i+1}
+</td>
+
+<td>${safe(x.name)}</td>
+
+<td>
+<span class="badge ${cls}">
+${x.level}
+</span>
+</td>
+
+<td>${x.type}</td>
+
+<td>
+<b>${x.score}</b>
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+show("leaderboard");
+
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function save(){
+
+localStorage.setItem(
+"mysticData",
+JSON.stringify(data)
+);
+
+updateHome();
+
+}
+
+
+/* =========================================================
+   SAFE TEXT
+========================================================= */
+
+function safe(text){
+
+return String(text)
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
